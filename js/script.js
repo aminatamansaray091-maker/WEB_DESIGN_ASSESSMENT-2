@@ -49,7 +49,174 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   setupDestinationFilters();
+  setupDestinationFavorites();
+  setupBackToTop();
+  setupTripPlanner();
 });
+
+function setupTripPlanner() {
+  const form = document.querySelector("#trip-planner-form");
+  if (!form) return;
+
+  const summary = document.querySelector("#trip-summary");
+  const itinerary = document.querySelector("#itinerary-list");
+  const empty = document.querySelector("#itinerary-empty");
+  const stopCount = document.querySelector("#stop-count");
+  const tripDays = document.querySelector("#trip-days");
+  const estimatedCost = document.querySelector("#estimated-cost");
+  const travelersCount = document.querySelector("#travelers-count");
+  const budgetFill = document.querySelector("#budget-bar-fill");
+  const budgetMessage = document.querySelector("#budget-message");
+  let stops = [];
+
+  try {
+    stops = JSON.parse(localStorage.getItem("explore-salone-itinerary") || "[]");
+  } catch (_) {
+    stops = [];
+  }
+
+  function formatLeones(amount) {
+    return `Le ${amount.toLocaleString("en-SL")}`;
+  }
+
+  function render() {
+    itinerary.innerHTML = "";
+    stops.forEach((stop, index) => {
+      const item = document.createElement("li");
+      item.className = "itinerary-item reveal visible";
+      item.innerHTML = `<div><strong>${stop.destination}</strong><span>${stop.activity} · Day ${stop.day}</span></div>
+        <button class="remove-stop" type="button" aria-label="Remove ${stop.destination}" data-index="${index}">
+          <i class="fa-solid fa-xmark"></i>
+        </button>`;
+      itinerary.appendChild(item);
+    });
+
+    empty.classList.toggle("hidden", stops.length !== 0);
+    stopCount.textContent = String(stops.length);
+
+    const duration = Number(form.elements.duration.value) || 1;
+    const travelers = Number(form.elements.travelers.value) || 1;
+    const dailyBudget = Number(form.elements.budget.value) || 0;
+    const estimated = travelers * duration * 850000;
+    tripDays.textContent = String(duration);
+    travelersCount.textContent = String(travelers);
+    estimatedCost.textContent = formatLeones(estimated);
+
+    const budget = dailyBudget * duration * travelers;
+    const percentage = budget > 0 ? Math.min((estimated / budget) * 100, 100) : 0;
+    budgetFill.style.width = `${percentage}%`;
+    budgetFill.parentElement.setAttribute("aria-valuenow", String(Math.round(percentage)));
+    budgetFill.style.background = budget > 0 && estimated > budget ? "#b42318" : "var(--green)";
+    budgetMessage.textContent = budget > 0
+      ? (estimated > budget ? "Estimated cost exceeds the selected budget." : "Estimated cost is within the selected budget.")
+      : "Enter a budget to check trip affordability.";
+
+    localStorage.setItem("explore-salone-itinerary", JSON.stringify(stops));
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const data = new FormData(form);
+    const plannedDay = Number(data.get("day"));
+    const duration = Number(form.elements.duration.value);
+    if (plannedDay > duration) {
+      form.elements.day.setCustomValidity(`Choose a day from 1 to ${duration}.`);
+      form.elements.day.reportValidity();
+      form.elements.day.setCustomValidity("");
+      return;
+    }
+    stops.push({
+      destination: data.get("destination"),
+      activity: data.get("activity"),
+      day: plannedDay
+    });
+    stops.sort((a, b) => a.day - b.day);
+    form.elements.destination.value = "";
+    form.elements.activity.value = "";
+    render();
+  });
+
+  itinerary.addEventListener("click", (event) => {
+    const button = event.target.closest(".remove-stop");
+    if (!button) return;
+    stops.splice(Number(button.dataset.index), 1);
+    render();
+  });
+
+  form.querySelectorAll("input, select").forEach((field) => {
+    field.addEventListener("change", render);
+  });
+
+  const clearButton = document.querySelector("#clear-itinerary");
+  if (clearButton) {
+    clearButton.addEventListener("click", () => {
+      stops = [];
+      render();
+    });
+  }
+
+  if (summary) summary.setAttribute("aria-live", "polite");
+  render();
+}
+
+function setupDestinationFavorites() {
+  const cards = document.querySelectorAll(".destination-card");
+  if (!cards.length) return;
+
+  let saved = [];
+  try {
+    saved = JSON.parse(localStorage.getItem("explore-salone-favourites") || "[]");
+  } catch (_) {
+    saved = [];
+  }
+
+  cards.forEach((card) => {
+    const title = card.querySelector("h3")?.textContent.trim();
+    if (!title) return;
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "favourite-button";
+    button.setAttribute("aria-pressed", String(saved.includes(title)));
+    button.innerHTML = `<i class="fa-${saved.includes(title) ? "solid" : "regular"} fa-heart"></i>
+      <span>${saved.includes(title) ? "Saved" : "Save"}</span>`;
+
+    button.addEventListener("click", () => {
+      saved = JSON.parse(localStorage.getItem("explore-salone-favourites") || "[]");
+      const isSaved = saved.includes(title);
+      saved = isSaved ? saved.filter((item) => item !== title) : [...saved, title];
+      localStorage.setItem("explore-salone-favourites", JSON.stringify(saved));
+      button.setAttribute("aria-pressed", String(!isSaved));
+      button.classList.toggle("saved", !isSaved);
+      button.innerHTML = `<i class="fa-${isSaved ? "regular" : "solid"} fa-heart"></i>
+        <span>${isSaved ? "Save" : "Saved"}</span>`;
+    });
+
+    card.querySelector(".card-body")?.appendChild(button);
+  });
+}
+
+function setupBackToTop() {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "back-to-top";
+  button.setAttribute("aria-label", "Back to top");
+  button.innerHTML = '<i class="fa-solid fa-arrow-up"></i>';
+  document.body.appendChild(button);
+
+  button.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  window.addEventListener("scroll", () => {
+    button.classList.toggle("visible", window.scrollY > 500);
+  }, { passive: true });
+}
 
 function setupDestinationFilters() {
   const cards = Array.from(document.querySelectorAll(".destination-card[data-category]"));
@@ -119,16 +286,27 @@ document.addEventListener("DOMContentLoaded", () => {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
 
+    form.querySelectorAll(".invalid").forEach((field) => field.classList.remove("invalid"));
+    form.querySelectorAll(".form-error").forEach((error) => { error.textContent = ""; });
+
     if (!form.checkValidity()) {
-      form.reportValidity();
+      form.querySelectorAll("input, select, textarea").forEach((field) => {
+        if (!field.validity.valid && field.name) {
+          field.classList.add("invalid");
+          const error = document.querySelector(`#${field.id}-error`);
+          if (error) error.textContent = getFieldError(field);
+        }
+      });
+      form.querySelector(":invalid")?.focus();
       success.style.display = "none";
       return;
     }
 
     const email = form.elements.email;
     if (!email.validity.valid) {
-      email.setCustomValidity("Please enter a valid email address.");
-      email.reportValidity();
+      email.classList.add("invalid");
+      document.querySelector("#email-error").textContent = "Please enter a valid email address.";
+      email.focus();
       return;
     }
 
@@ -143,6 +321,25 @@ document.addEventListener("DOMContentLoaded", () => {
   form.querySelectorAll("input, textarea").forEach((field) => {
     field.addEventListener("input", () => {
       if (field.type === "email") field.setCustomValidity("");
+      field.classList.remove("invalid");
+      const error = document.querySelector(`#${field.id}-error`);
+      if (error) error.textContent = "";
+    });
+  });
+
+  form.querySelectorAll("select").forEach((field) => {
+    field.addEventListener("change", () => {
+      field.classList.remove("invalid");
+      const error = document.querySelector(`#${field.id}-error`);
+      if (error) error.textContent = "";
     });
   });
 });
+
+function getFieldError(field) {
+  if (field.validity.valueMissing) return "This field is required.";
+  if (field.validity.typeMismatch) return "Please enter a valid value.";
+  if (field.validity.tooShort) return `Please use at least ${field.minLength} characters.`;
+  if (field.validity.tooLong) return `Please use no more than ${field.maxLength} characters.`;
+  return "Please check this field.";
+}

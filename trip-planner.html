@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trip Planner | Explore Salone</title>
+  <meta name="description" content="Build a Sierra Leone itinerary and estimate your trip budget with Explore Salone.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="logo" href="index.html"><span class="logo-mark"><i class="fa-solid fa-mountain-sun"></i></span>Explore Salone</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="nav-links" id="primary-navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="destinations.html">Destinations</a>
+        <a class="nav-link" href="activities.html">Activities</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="trip-planner.html">Trip Planner</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+      </div>
+      <a class="btn btn-primary nav-cta" href="contact.html">Plan Your Trip</a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <p class="eyebrow" style="color:#8dd4b4">Create your journey</p>
+        <h1>Trip Planner</h1>
+        <p>Choose destinations, build an itinerary and estimate your budget.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container planner-layout">
+        <div class="planner-form reveal">
+          <h2>Your Trip Details</h2>
+          <form id="trip-planner-form" novalidate>
+            <div class="planner-grid">
+              <div class="form-field">
+                <label for="trip-duration">Trip duration (days)</label>
+                <input id="trip-duration" name="duration" type="number" min="1" max="30" value="3" required>
+              </div>
+              <div class="form-field">
+                <label for="travelers">Number of travelers</label>
+                <input id="travelers" name="travelers" type="number" min="1" max="20" value="2" required>
+              </div>
+              <div class="form-field">
+                <label for="trip-budget">Budget per traveler (Leones)</label>
+                <input id="trip-budget" name="budget" type="number" min="0" step="500000" value="3000000" required>
+              </div>
+              <div class="form-field">
+                <label for="trip-day">Planned day</label>
+                <input id="trip-day" name="day" type="number" min="1" max="30" value="1" required>
+              </div>
+              <div class="form-field">
+                <label for="destination">Destination</label>
+                <select id="destination" name="destination" required>
+                  <option value="">Choose destination</option>
+                  <option>Tokeh Beach</option>
+                  <option>Bureh Beach</option>
+                  <option>River No. 2 Beach</option>
+                  <option>Bunce Island</option>
+                  <option>Tiwai Island</option>
+                  <option>Loma Mountains</option>
+                  <option>Tacugama</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="activity">Activity</label>
+                <select id="activity" name="activity" required>
+                  <option value="">Choose activity</option>
+                  <option>Beach and swimming</option>
+                  <option>Wildlife watching</option>
+                  <option>Hiking and adventure</option>
+                  <option>Culture and community</option>
+                  <option>Historical sightseeing</option>
+                  <option>Island or marine trip</option>
+                </select>
+              </div>
+            </div>
+            <div class="planner-actions">
+              <button class="btn btn-primary" type="submit"><i class="fa-solid fa-plus"></i> Add to Itinerary</button>
+              <button class="btn btn-outline" id="clear-itinerary" type="button">Clear Itinerary</button>
+            </div>
+          </form>
+
+          <h3>Your Itinerary</h3>
+          <ul class="itinerary-list" id="itinerary-list"></ul>
+          <p class="empty-state" id="itinerary-empty">No stops added yet. Start by choosing a destination.</p>
+        </div>
+
+        <aside class="trip-summary reveal" id="trip-summary" aria-label="Trip summary">
+          <h2>Trip Summary</h2>
+          <div class="summary-stats">
+            <div class="summary-stat"><strong id="trip-days">3</strong><span>Days</span></div>
+            <div class="summary-stat"><strong id="travelers-count">2</strong><span>Travelers</span></div>
+            <div class="summary-stat"><strong id="stop-count">0</strong><span>Stops</span></div>
+            <div class="summary-stat"><strong id="estimated-cost">Le 5,100,000</strong><span>Estimate</span></div>
+          </div>
+          <strong>Budget usage</strong>
+          <div class="budget-bar" role="progressbar" aria-label="Estimated budget usage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="budget-bar-fill" id="budget-bar-fill"></div>
+          </div>
+          <p class="budget-message" id="budget-message"></p>
+          <a class="btn btn-primary" href="contact.html">Send Trip Enquiry <i class="fa-solid fa-arrow-right"></i></a>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-column">
+        <a class="logo" href="index.html" style="color:white"><span class="logo-mark"><i class="fa-solid fa-mountain-sun"></i></span>Explore Salone</a>
+        <p>Discover the beauty, culture and adventure of Sierra Leone.</p>
+      </div>
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <div class="footer-links"><a href="index.html">Home</a><a href="destinations.html">Destinations</a><a href="activities.html">Activities</a><a href="trip-planner.html">Trip Planner</a><a href="contact.html">Contact</a></div>
+      </div>
+      <div class="footer-column">
+        <h3>Contact Us</h3>
+        <div class="footer-links"><span><i class="fa-solid fa-phone"></i> +232 30 657411</span><a href="mailto:info@exploresalone.com"><i class="fa-solid fa-envelope"></i> info@exploresalone.com</a><span><i class="fa-solid fa-location-dot"></i> Freetown, Sierra Leone</span></div>
+      </div>
+      <div class="footer-column">
+        <h3>Follow Us</h3>
+        <div class="social-links"><a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a></div>
+      </div>
+    </div>
+    <p class="copyright container">© 2026 Explore Salone. All rights reserved.</p>
+  </footer>
+</body>
+</html>
