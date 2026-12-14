@@ -26,34 +26,40 @@
     </nav>
   </header>
   <main>
-    <section class="page-header">
-      <div class="container">
-        <p class="eyebrow" style="color:#8dd4b4">Create your journey</p>
-        <h1>Trip Planner</h1>
-        <p>Choose destinations, build an itinerary and estimate your budget.</p>
+    <section class="planner-hero">
+      <div class="container planner-hero-inner">
+        <div>
+          <p class="eyebrow">Create your journey</p>
+          <h1>Plan an unforgettable trip</h1>
+          <p>Choose your pace, add each destination, and see the estimated cost before you go.</p>
+        </div>
+        <div class="planner-hero-icon" aria-hidden="true"><i class="fa-solid fa-route"></i></div>
       </div>
     </section>
     <section class="section">
       <div class="container planner-layout">
         <div class="planner-form reveal">
-          <h2>Your Trip Details</h2>
+          <div class="planner-section-heading">
+            <span class="planner-step">1</span>
+            <div><p class="eyebrow">Trip basics</p><h2>Your trip details</h2></div>
+          </div>
           <form id="trip-planner-form" novalidate>
             <div class="planner-grid">
               <div class="form-field">
                 <label for="trip-duration">Trip duration (days)</label>
-                <input id="trip-duration" name="duration" type="number" min="1" max="30" value="3" required>
+                <div class="input-with-icon"><i class="fa-regular fa-calendar"></i><input id="trip-duration" name="duration" type="number" min="1" max="30" value="3" required></div>
               </div>
               <div class="form-field">
                 <label for="travelers">Number of travelers</label>
-                <input id="travelers" name="travelers" type="number" min="1" max="20" value="2" required>
+                <div class="input-with-icon"><i class="fa-solid fa-users"></i><input id="travelers" name="travelers" type="number" min="1" max="20" value="2" required></div>
               </div>
               <div class="form-field">
-                <label for="trip-budget">Budget per traveler (Leones)</label>
-                <input id="trip-budget" name="budget" type="number" min="0" step="500000" value="3000000" required>
+                <label for="trip-budget">Total trip budget (Leones)</label>
+                <div class="input-with-icon"><i class="fa-solid fa-wallet"></i><input id="trip-budget" name="budget" type="number" min="0" step="500000" value="3000000" required></div>
               </div>
               <div class="form-field">
                 <label for="trip-day">Planned day</label>
-                <input id="trip-day" name="day" type="number" min="1" max="30" value="1" required>
+                <div class="input-with-icon"><i class="fa-solid fa-location-dot"></i><input id="trip-day" name="day" type="number" min="1" max="30" value="1" required></div>
               </div>
               <div class="form-field">
                 <label for="destination">Destination</label>
@@ -82,30 +88,41 @@
               </div>
             </div>
             <div class="planner-actions">
-              <button class="btn btn-primary" type="submit"><i class="fa-solid fa-plus"></i> Add to Itinerary</button>
-              <button class="btn btn-outline" id="clear-itinerary" type="button">Clear Itinerary</button>
+              <button class="btn btn-primary" type="submit"><i class="fa-solid fa-plus"></i> Add to itinerary</button>
+              <button class="btn btn-outline" id="clear-itinerary" type="button"><i class="fa-solid fa-trash-can"></i> Clear all</button>
             </div>
           </form>
 
-          <h3>Your Itinerary</h3>
+          <div class="itinerary-heading">
+            <div class="planner-section-heading">
+              <span class="planner-step">2</span>
+              <div><p class="eyebrow">Day by day</p><h2>Your itinerary</h2></div>
+            </div>
+            <span class="itinerary-count" id="itinerary-count">0 stops</span>
+          </div>
           <ul class="itinerary-list" id="itinerary-list"></ul>
-          <p class="empty-state" id="itinerary-empty">No stops added yet. Start by choosing a destination.</p>
+          <div class="empty-state planner-empty" id="itinerary-empty">
+            <span><i class="fa-solid fa-map-location-dot"></i></span>
+            <h3>Your adventure starts here</h3>
+            <p>Add a destination and activity to build your first day.</p>
+          </div>
         </div>
 
         <aside class="trip-summary reveal" id="trip-summary" aria-label="Trip summary">
-          <h2>Trip Summary</h2>
+          <div class="summary-heading"><p class="eyebrow">Live estimate</p><h2>Trip summary</h2></div>
           <div class="summary-stats">
             <div class="summary-stat"><strong id="trip-days">3</strong><span>Days</span></div>
             <div class="summary-stat"><strong id="travelers-count">2</strong><span>Travelers</span></div>
             <div class="summary-stat"><strong id="stop-count">0</strong><span>Stops</span></div>
-            <div class="summary-stat"><strong id="estimated-cost">Le 5,100,000</strong><span>Estimate</span></div>
+            <div class="summary-stat"><strong id="estimated-cost">Le 5,100,000</strong><span>Estimated total</span></div>
           </div>
-          <strong>Budget usage</strong>
+          <div class="budget-heading"><strong>Budget usage</strong><span id="budget-percentage">170%</span></div>
           <div class="budget-bar" role="progressbar" aria-label="Estimated budget usage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
             <div class="budget-bar-fill" id="budget-bar-fill"></div>
           </div>
-          <p class="budget-message" id="budget-message"></p>
-          <a class="btn btn-primary" href="contact.html">Send Trip Enquiry <i class="fa-solid fa-arrow-right"></i></a>
+          <p class="budget-message" id="budget-message">Estimated cost exceeds the selected budget.</p>
+          <div class="summary-foot"><span>Per traveler</span><strong id="cost-per-traveler">Le 2,550,000</strong></div>
+          <a class="btn btn-primary summary-cta" href="contact.html">Send trip enquiry <i class="fa-solid fa-arrow-right"></i></a>
         </aside>
       </div>
     </section>

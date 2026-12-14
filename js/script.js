@@ -67,10 +67,21 @@ function setupTripPlanner() {
   const travelersCount = document.querySelector("#travelers-count");
   const budgetFill = document.querySelector("#budget-bar-fill");
   const budgetMessage = document.querySelector("#budget-message");
+  const budgetPercentage = document.querySelector("#budget-percentage");
+  const costPerTraveler = document.querySelector("#cost-per-traveler");
+  const itineraryCount = document.querySelector("#itinerary-count");
   let stops = [];
 
   try {
-    stops = JSON.parse(localStorage.getItem("explore-salone-itinerary") || "[]");
+    const savedStops = JSON.parse(localStorage.getItem("explore-salone-itinerary") || "[]");
+    if (Array.isArray(savedStops)) {
+      stops = savedStops.filter((stop) =>
+        stop &&
+        typeof stop.destination === "string" &&
+        typeof stop.activity === "string" &&
+        Number.isFinite(Number(stop.day))
+      ).map((stop) => ({ ...stop, day: Number(stop.day) }));
+    }
   } catch (_) {
     stops = [];
   }
@@ -84,32 +95,52 @@ function setupTripPlanner() {
     stops.forEach((stop, index) => {
       const item = document.createElement("li");
       item.className = "itinerary-item reveal visible";
-      item.innerHTML = `<div><strong>${stop.destination}</strong><span>${stop.activity} · Day ${stop.day}</span></div>
-        <button class="remove-stop" type="button" aria-label="Remove ${stop.destination}" data-index="${index}">
-          <i class="fa-solid fa-xmark"></i>
-        </button>`;
+
+      const day = document.createElement("div");
+      day.className = "itinerary-day";
+      day.innerHTML = `<strong>${stop.day}</strong><span>Day</span>`;
+
+      const details = document.createElement("div");
+      const title = document.createElement("strong");
+      title.textContent = stop.destination;
+      const activity = document.createElement("span");
+      activity.textContent = stop.activity;
+      details.append(title, activity);
+
+      const remove = document.createElement("button");
+      remove.className = "remove-stop";
+      remove.type = "button";
+      remove.setAttribute("aria-label", `Remove ${stop.destination}`);
+      remove.dataset.index = String(index);
+      remove.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+
+      item.append(day, details, remove);
       itinerary.appendChild(item);
     });
 
     empty.classList.toggle("hidden", stops.length !== 0);
     stopCount.textContent = String(stops.length);
+    itineraryCount.textContent = `${stops.length} ${stops.length === 1 ? "stop" : "stops"}`;
 
     const duration = Number(form.elements.duration.value) || 1;
     const travelers = Number(form.elements.travelers.value) || 1;
-    const dailyBudget = Number(form.elements.budget.value) || 0;
+    const budget = Number(form.elements.budget.value) || 0;
     const estimated = travelers * duration * 850000;
     tripDays.textContent = String(duration);
     travelersCount.textContent = String(travelers);
     estimatedCost.textContent = formatLeones(estimated);
+    costPerTraveler.textContent = formatLeones(travelers > 0 ? estimated / travelers : 0);
 
-    const budget = dailyBudget * duration * travelers;
-    const percentage = budget > 0 ? Math.min((estimated / budget) * 100, 100) : 0;
-    budgetFill.style.width = `${percentage}%`;
-    budgetFill.parentElement.setAttribute("aria-valuenow", String(Math.round(percentage)));
+    const percentage = budget > 0 ? (estimated / budget) * 100 : 0;
+    const displayPercentage = `${Math.round(percentage)}%`;
+    budgetFill.style.width = `${Math.min(percentage, 100)}%`;
+    budgetFill.parentElement.setAttribute("aria-valuenow", String(Math.min(Math.round(percentage), 100)));
+    budgetPercentage.textContent = displayPercentage;
     budgetFill.style.background = budget > 0 && estimated > budget ? "#b42318" : "var(--green)";
     budgetMessage.textContent = budget > 0
       ? (estimated > budget ? "Estimated cost exceeds the selected budget." : "Estimated cost is within the selected budget.")
       : "Enter a budget to check trip affordability.";
+    budgetMessage.classList.toggle("warning", budget > 0 && estimated > budget);
 
     localStorage.setItem("explore-salone-itinerary", JSON.stringify(stops));
   }
@@ -150,6 +181,12 @@ function setupTripPlanner() {
 
   form.querySelectorAll("input, select").forEach((field) => {
     field.addEventListener("change", render);
+  });
+
+  form.elements.duration.addEventListener("change", () => {
+    const duration = Number(form.elements.duration.value) || 1;
+    form.elements.day.max = String(duration);
+    if (Number(form.elements.day.value) > duration) form.elements.day.value = String(duration);
   });
 
   const clearButton = document.querySelector("#clear-itinerary");
