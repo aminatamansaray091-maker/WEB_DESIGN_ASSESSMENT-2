@@ -15,16 +15,65 @@
     <a class="btn btn-primary nav-cta" href="contact.html">Plan Your Trip</a>
   </nav></header>
   <main>
-    <section class="page-header"><div class="container"><p class="eyebrow" style="color:#8dd4b4">Make memories</p><h1>Activities</h1><p>Explore, experience and create memories.</p></div></section>
-    <section class="section"><div class="container">
-      <div class="activity-grid">
-        <article class="activity-card reveal"><div class="activity-card-image"><img src="images/a.jpeg" alt="People enjoying Sierra Leone beach activities"></div><div class="card-body"><h3>Beach Activities</h3><p>Surfing, swimming and sunbathing.</p><a class="text-link" href="contact.html">Learn More <i class="fa-solid fa-arrow-right"></i></a></div></article>
-        <article class="activity-card reveal"><div class="activity-card-image"><img src="images/u.jpeg" alt="Wildlife in a natural Sierra Leone habitat"></div><div class="card-body"><h3>Wildlife Watching</h3><p>Discover animals and natural habitats.</p><a class="text-link" href="contact.html">Learn More <i class="fa-solid fa-arrow-right"></i></a></div></article>
-        <article class="activity-card reveal"><div class="activity-card-image"><img src="images/M.jpeg" alt="Mountain trail and hiking landscape"></div><div class="card-body"><h3>Hiking &amp; Adventure</h3><p>Explore mountains, hills and trails.</p><a class="text-link" href="contact.html">Learn More <i class="fa-solid fa-arrow-right"></i></a></div></article>
-        <article class="activity-card reveal"><div class="activity-card-image"><img src="images/x.jpeg" alt="Community culture and local festival"></div><div class="card-body"><h3>Culture &amp; Community</h3><p>Experience local festivals, music and food.</p><a class="text-link" href="contact.html">Learn More <i class="fa-solid fa-arrow-right"></i></a></div></article>
-        <article class="activity-card reveal"><div class="activity-card-image"><img src="images/l.jpeg" alt="Historic Sierra Leone landmark"></div><div class="card-body"><h3>Historical Sites</h3><p>Discover Sierra Leone's rich history.</p><a class="text-link" href="contact.html">Learn More <i class="fa-solid fa-arrow-right"></i></a></div></article>
-        <article class="activity-card reveal"><div class="activity-card-image"><img src="images/q.jpeg" alt="Boat travelling through Sierra Leone waters"></div><div class="card-body"><h3>Marine Adventures</h3><p>Enjoy island trips, diving and fishing.</p><a class="text-link" href="contact.html">Learn More <i class="fa-solid fa-arrow-right"></i></a></div></article>
+    <section class="page-header activities-header">
+      <div class="container">
+        <p class="eyebrow" style="color:#8dd4b4">Make memories</p>
+        <h1>Activities</h1>
+        <p>From quiet beach days to mountain trails, find an experience that suits your pace.</p>
       </div>
+    </section>
+    <div class="container">
+      <form class="activity-search" id="activity-search-form" role="search">
+        <label class="sr-only" for="activity-search">Search activities</label>
+        <div class="activity-search-field">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="activity-search" type="search" placeholder="Search activities...">
+        </div>
+        <button class="btn btn-primary" type="submit">Find an activity</button>
+      </form>
+    </div>
+    <div class="container activity-filter-bar" aria-label="Filter activities">
+      <button class="activity-filter active" type="button" data-category="all">All Activities</button>
+      <button class="activity-filter" type="button" data-category="nature">Nature &amp; Wildlife</button>
+      <button class="activity-filter" type="button" data-category="adventure">Adventure</button>
+      <button class="activity-filter" type="button" data-category="culture">Culture &amp; History</button>
+      <button class="activity-filter" type="button" data-category="water">Water &amp; Marine</button>
+    </div>
+    <section class="section"><div class="container">
+      <div class="activity-section-heading">
+        <div>
+          <p class="eyebrow">Choose your experience</p>
+          <h2 class="section-title">Things to do in Sierra Leone</h2>
+        </div>
+        <p id="activity-results-count" class="activity-results-count" aria-live="polite">6 activities</p>
+      </div>
+      <div class="activity-grid">
+        <article class="activity-card reveal" data-category="water adventure" data-name="Beach Activities surfing swimming sunbathing">
+          <div class="activity-card-image"><img src="images/a.jpeg" alt="People enjoying Sierra Leone beach activities"><span class="activity-category">Water</span></div>
+          <div class="card-body"><h3>Beach Activities</h3><p>Surf the Atlantic, swim in calm bays or spend a relaxed day on golden sand.</p><div class="activity-meta"><span><i class="fa-regular fa-clock"></i> Half or full day</span><span><i class="fa-solid fa-gauge-high"></i> Easy</span></div><a class="text-link" href="trip-planner.html">Add to trip <i class="fa-solid fa-arrow-right"></i></a></div>
+        </article>
+        <article class="activity-card reveal" data-category="nature" data-name="Wildlife Watching animals natural habitats">
+          <div class="activity-card-image"><img src="images/u.jpeg" alt="Wildlife in a natural Sierra Leone habitat"><span class="activity-category">Nature</span></div>
+          <div class="card-body"><h3>Wildlife Watching</h3><p>Look for primates and rare birds in forest reserves and island habitats.</p><div class="activity-meta"><span><i class="fa-regular fa-clock"></i> 3-6 hours</span><span><i class="fa-solid fa-gauge-high"></i> Easy</span></div><a class="text-link" href="trip-planner.html">Add to trip <i class="fa-solid fa-arrow-right"></i></a></div>
+        </article>
+        <article class="activity-card reveal" data-category="adventure nature" data-name="Hiking Adventure mountains hills trails">
+          <div class="activity-card-image"><img src="images/M.jpeg" alt="Mountain trail and hiking landscape"><span class="activity-category">Adventure</span></div>
+          <div class="card-body"><h3>Hiking &amp; Adventure</h3><p>Tackle forest paths and mountain ridges with a local guide.</p><div class="activity-meta"><span><i class="fa-regular fa-clock"></i> Half or full day</span><span><i class="fa-solid fa-gauge-high"></i> Moderate</span></div><a class="text-link" href="trip-planner.html">Add to trip <i class="fa-solid fa-arrow-right"></i></a></div>
+        </article>
+        <article class="activity-card reveal" data-category="culture" data-name="Culture Community festivals music food">
+          <div class="activity-card-image"><img src="images/x.jpeg" alt="Community culture and local festival"><span class="activity-category">Culture</span></div>
+          <div class="card-body"><h3>Culture &amp; Community</h3><p>Meet local communities through festivals, music, craft and traditional food.</p><div class="activity-meta"><span><i class="fa-regular fa-clock"></i> 2-4 hours</span><span><i class="fa-solid fa-gauge-high"></i> Easy</span></div><a class="text-link" href="trip-planner.html">Add to trip <i class="fa-solid fa-arrow-right"></i></a></div>
+        </article>
+        <article class="activity-card reveal" data-category="culture" data-name="Historical Sites history landmarks museums">
+          <div class="activity-card-image"><img src="images/l.jpeg" alt="Historic Sierra Leone landmark"><span class="activity-category">History</span></div>
+          <div class="card-body"><h3>Historical Sites</h3><p>Explore colonial landmarks, museums and UNESCO heritage at Bunce Island.</p><div class="activity-meta"><span><i class="fa-regular fa-clock"></i> Half day</span><span><i class="fa-solid fa-gauge-high"></i> Easy</span></div><a class="text-link" href="trip-planner.html">Add to trip <i class="fa-solid fa-arrow-right"></i></a></div>
+        </article>
+        <article class="activity-card reveal" data-category="water adventure" data-name="Marine Adventures island trips diving fishing boat">
+          <div class="activity-card-image"><img src="images/q.jpeg" alt="Boat travelling through Sierra Leone waters"><span class="activity-category">Marine</span></div>
+          <div class="card-body"><h3>Marine Adventures</h3><p>Island-hop by boat, discover reefs or enjoy a day of coastal fishing.</p><div class="activity-meta"><span><i class="fa-regular fa-clock"></i> Full day</span><span><i class="fa-solid fa-gauge-high"></i> Moderate</span></div><a class="text-link" href="trip-planner.html">Add to trip <i class="fa-solid fa-arrow-right"></i></a></div>
+        </article>
+      </div>
+      <div class="empty-state hidden" id="activity-empty-state">No activities match your search. Try another name or category.</div>
       <div class="cta-banner reveal" style="margin-top:48px"><div><h2>Ready to Explore Sierra Leone?</h2><p>Choose an activity and start planning your experience.</p></div><a class="btn btn-light" href="contact.html">Plan Your Trip <i class="fa-solid fa-arrow-right"></i></a></div>
     </div></section>
   </main>

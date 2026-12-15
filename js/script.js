@@ -49,6 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   setupDestinationFilters();
+  setupActivityFilters();
   setupDestinationFavorites();
   setupBackToTop();
   setupTripPlanner();
@@ -199,6 +200,50 @@ function setupTripPlanner() {
 
   if (summary) summary.setAttribute("aria-live", "polite");
   render();
+}
+
+function setupActivityFilters() {
+  const cards = Array.from(document.querySelectorAll(".activity-card"));
+  const searchInput = document.querySelector("#activity-search");
+  const searchForm = document.querySelector("#activity-search-form");
+  const filterButtons = document.querySelectorAll(".activity-filter");
+  const count = document.querySelector("#activity-results-count");
+  const emptyState = document.querySelector("#activity-empty-state");
+  if (!cards.length || !searchInput || !searchForm) return;
+
+  let selectedCategory = "all";
+
+  function applyFilters() {
+    const term = searchInput.value.toLowerCase().trim();
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const searchableText = `${card.dataset.name || ""} ${card.textContent || ""}`.toLowerCase();
+      const categories = card.dataset.category || "";
+      const matchesSearch = !term || searchableText.includes(term);
+      const matchesCategory = selectedCategory === "all" || categories.includes(selectedCategory);
+      const visible = matchesSearch && matchesCategory;
+      card.classList.toggle("hidden", !visible);
+      if (visible) visibleCount += 1;
+    });
+
+    if (count) count.textContent = `${visibleCount} ${visibleCount === 1 ? "activity" : "activities"}`;
+    if (emptyState) emptyState.classList.toggle("hidden", visibleCount !== 0);
+  }
+
+  searchForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    applyFilters();
+  });
+  searchInput.addEventListener("input", applyFilters);
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      selectedCategory = button.dataset.category || "all";
+      filterButtons.forEach((item) => item.classList.toggle("active", item === button));
+      applyFilters();
+    });
+  });
 }
 
 function setupDestinationFavorites() {
