@@ -15,24 +15,27 @@
     <a class="btn btn-primary nav-cta" href="contact.html">Plan Your Trip</a>
   </nav></header>
   <main>
-    <section class="page-header"><div class="container"><p class="eyebrow" style="color:#8dd4b4">We are here to help</p><h1>Contact Us</h1><p>Have a question or need help planning your visit? Get in touch.</p></div></section>
+    <section class="page-header contact-header"><div class="container"><p class="eyebrow" style="color:#8dd4b4">We are here to help</p><h1>Contact Us</h1><p>Tell us what you want to experience and we will help shape your Sierra Leone journey.</p></div></section>
     <section class="section"><div class="container">
       <div class="contact-layout">
         <div class="reveal"><p class="eyebrow">Talk to us</p><h2 class="section-title">Get in Touch</h2><p class="section-intro">We would love to help you explore Sierra Leone. Contact us for more information about destinations and trips.</p>
           <div class="contact-details">
-            <div class="contact-item"><i class="fa-solid fa-phone"></i><div><strong>Phone</strong><a href="tel:+232 30 657411">+232 30 657411</a></div></div>
+            <div class="contact-item"><i class="fa-solid fa-phone"></i><div><strong>Phone</strong><a href="tel:+23230657411">+232 30 657411</a></div></div>
             <div class="contact-item"><i class="fa-solid fa-envelope"></i><div><strong>Email</strong><a href="mailto:info@exploresalone.com">info@exploresalone.com</a></div></div>
             <div class="contact-item"><i class="fa-solid fa-location-dot"></i><div><strong>Location</strong><span>Freetown, Sierra Leone</span></div></div>
           </div>
           <div class="office-hours"><h3>Office Hours</h3><p><strong>Monday – Friday:</strong> 9:00 AM – 5:00 PM</p><p><strong>Saturday:</strong> 10:00 AM – 2:00 PM</p></div>
+          <div class="contact-response"><i class="fa-solid fa-clock-rotate-left"></i><div><strong>Quick response</strong><span>We usually reply within one business day.</span></div></div>
         </div>
-        <div class="contact-form-wrap reveal"><h2>Send Us a Message</h2>
+        <div class="contact-form-wrap reveal"><div class="contact-form-heading"><div><p class="eyebrow">Trip enquiry</p><h2>Send Us a Message</h2></div><span><i class="fa-solid fa-shield-halved"></i> Secure form</span></div>
           <form id="contact-form" novalidate>
             <div class="form-grid">
               <div class="form-field"><label for="full-name">Full Name</label><input id="full-name" name="fullName" type="text" placeholder="Your full name" minlength="2" maxlength="80" autocomplete="name" required><p class="form-error" id="full-name-error"></p></div>
               <div class="form-field"><label for="email">Email Address</label><input id="email" name="email" type="email" placeholder="you@example.com" maxlength="120" autocomplete="email" required><p class="form-error" id="email-error"></p></div>
               <div class="form-field"><label for="phone">Phone Number</label><input id="phone" name="phone" type="tel" placeholder="+232 76 123 456" minlength="7" maxlength="25" autocomplete="tel"><p class="form-error" id="phone-error"></p></div>
               <div class="form-field"><label for="trip-type">Interested In</label><select id="trip-type" name="tripType" required><option value="">Choose an option</option><option>Beach holiday</option><option>Wildlife experience</option><option>Historical tour</option><option>Adventure trip</option><option>General enquiry</option></select><p class="form-error" id="trip-type-error"></p></div>
+              <div class="form-field"><label for="travel-date">Preferred Start Date</label><input id="travel-date" name="travelDate" type="date"><p class="form-error" id="travel-date-error"></p></div>
+              <div class="form-field"><label for="travelers">Number of Travelers</label><select id="travelers" name="travelers"><option value="">Choose a group size</option><option>1 traveler</option><option>2 travelers</option><option>3-5 travelers</option><option>6-10 travelers</option><option>10+ travelers</option></select><p class="form-error" id="travelers-error"></p></div>
               <div class="form-field full"><label for="subject">Subject</label><input id="subject" name="subject" type="text" placeholder="How can we help?" minlength="4" maxlength="100" required><p class="form-error" id="subject-error"></p></div>
               <div class="form-field full"><label for="message">Message</label><textarea id="message" name="message" placeholder="Tell us about your trip plans..." minlength="10" maxlength="1000" required></textarea><p class="form-error" id="message-error"></p></div>
               <div class="form-field full"><button class="btn btn-primary" type="submit">Send Message <i class="fa-solid fa-paper-plane"></i></button><div class="form-success" id="form-success" role="status" aria-live="polite"></div></div>

@@ -363,6 +363,13 @@ function setupDestinationFilters() {
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.querySelector("#contact-form");
   const success = document.querySelector("#form-success");
+  const travelDate = document.querySelector("#travel-date");
+  if (travelDate) {
+    const today = new Date();
+    const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+      .toISOString().split("T")[0];
+    travelDate.min = localDate;
+  }
   if (!form || !success) return;
 
   form.addEventListener("submit", (event) => {
