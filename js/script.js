@@ -52,6 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupActivityFilters();
   setupDestinationFavorites();
   setupBackToTop();
+  setupTeamPopup();
   setupTripPlanner();
 });
 
@@ -280,6 +281,43 @@ function setupDestinationFavorites() {
     });
 
     card.querySelector(".card-body")?.appendChild(button);
+  });
+}
+
+function setupTeamPopup() {
+  const buttons = document.querySelectorAll(".team-popup-button");
+  if (!buttons.length) return;
+
+  const dialog = document.createElement("dialog");
+  dialog.className = "team-popup-dialog";
+  dialog.setAttribute("aria-labelledby", "team-popup-heading");
+  dialog.innerHTML = `
+    <div class="team-popup-header">
+      <h2 id="team-popup-heading">Meet Our Team</h2>
+      <button class="team-popup-close" type="button" aria-label="Close team popup">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="team-popup-grid">
+      <a class="team-popup-link" href="https://github.com/jamesbanya72-tech" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i><span>jamesbanya72-tech</span></a>
+      <a class="team-popup-link" href="https://github.com/davy-cpu" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i><span>davy-cpu</span></a>
+      <a class="team-popup-link" href="https://github.com/aminatamansaray091-makerd" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i><span>aminatamansaray091-makerd</span></a>
+      <a class="team-popup-link" href="https://github.com/lawsonjuel-create" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i><span>lawsonjuel-create</span></a>
+      <a class="team-popup-link" href="https://github.com/henryindolo-gif" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i><span>henryindolo-gif</span></a>
+    </div>`;
+  document.body.appendChild(dialog);
+
+  const closeButton = dialog.querySelector(".team-popup-close");
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else dialog.setAttribute("open", "");
+    });
+  });
+
+  closeButton.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
   });
 }
 
